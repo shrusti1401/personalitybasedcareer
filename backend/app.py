@@ -14,6 +14,17 @@ MODEL_PATH = r'C:\sihcareer\Career-Recommendation-System-using-ML\backend\modeln
 with open(MODEL_PATH, 'rb') as f:
     model = pickle.load(f)
 
+# Load Scaler and Label Encoder for Academic Test
+SCALER_PATH = r'C:\sihcareer\Career-Recommendation-System-using-ML\backend\career_scaler.pkl'
+ENCODER_PATH = r'C:\sihcareer\Career-Recommendation-System-using-ML\backend\career_label_encoder.pkl'
+
+with open(SCALER_PATH, 'rb') as f:
+    academic_scaler = pickle.load(f)
+
+with open(ENCODER_PATH, 'rb') as f:
+    academic_encoder = pickle.load(f)
+
+
 feature_names = [
     'Drawing', 'Dancing', 'Singing', 'Sports', 'Video Game', 'Acting', 'Travelling',
     'Gardening', 'Animals', 'Photography', 'Teaching', 'Exercise', 'Coding',
@@ -324,6 +335,7 @@ def career_test():
         return redirect(url_for('home'))
     return render_template('index.html')
 
+    
 @app.route('/predict', methods=['POST'])
 def predict():
     try:

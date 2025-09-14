@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Academic Career Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f7;
+            padding: 40px;
+        }
+        .container {
+            background-color: #fff;
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #0066cc;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #004999;
+        }
+        #result {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Academic Career Predictor</h2>
+        <form id="academic-form">
+            <div class="input-group">
+                <label>1. What is the value of (x + y)² when x = 3 and y = 2?</label>
+                <input type="text" name="q1" required>
+            </div>
+            <div class="input-group">
+                <label>2. What is the chemical symbol for Sodium?</label>
+                <input type="text" name="q2" required>
+            </div>
+            <div class="input-group">
+                <label>3. Identify the figure of speech: "The wind whispered softly."</label>
+                <input type="text" name="q3" required>
+            </div>
+            <div class="input-group">
+                <label>4. Who was the first Prime Minister of independent India?</label>
+                <input type="text" name="q4" required>
+            </div>
+            <div class="input-group">
+                <label>5. What does HTML stand for?</label>
+                <input type="text" name="q5" required>
+            </div>
+            <div class="input-group">
+                <label>6. Solve: If 2x = 10, what is the value of x?</label>
+                <input type="text" name="q6" required>
+            </div>
+            <div class="input-group">
+                <label>7. What gas do plants absorb from the atmosphere for photosynthesis?</label>
+                <input type="text" name="q7" required>
+            </div>
+            <div class="input-group">
+                <label>8. What is the antonym of "Generous"?</label>
+                <input type="text" name="q8" required>
+            </div>
+            <div class="input-group">
+                <label>9. What is the importance of the Indian Constitution?</label>
+                <input type="text" name="q9" required>
+            </div>
+            <div class="input-group">
+                <label>10. What is an algorithm in computer science?</label>
+                <input type="text" name="q10" required>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('academic-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            const response = await fetch('/predict-academic', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (result.status === 'success') {
+                document.getElementById('result').textContent = 
+                    `Recommended Career Category: ${result.category}`;
+            } else {
+                document.getElementById('result').textContent = 
+                    `Error: ${result.message}`;
+            }
+        });
+    </script>
+</body>
+</html>
